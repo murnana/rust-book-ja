@@ -1,0 +1,498 @@
+# 日本語版と本家（rust-lang/book）のファイルパス対応表
+#
+# 本家リポジトリ: https://github.com/rust-lang/book
+#
+# 2023-2024年の本家大規模改訂により、章番号が以下のようにずれている:
+#   旧 ch17（OOP）         → 新 ch18
+#   旧 ch18（Patterns）    → 新 ch19
+#   旧 ch19（Advanced）    → 新 ch20
+#   旧 ch20（Final Project）→ 新 ch21
+#   新 ch17（async/await） → 日本語版に未存在（新規翻訳が必要）
+#
+# ステータス:
+#   synced       - 本家と同期済み（差分なし）
+#   needs_update - 本家に差分あり、翻訳更新が必要
+#   new          - 本家に新規追加されたファイル（日本語版に未存在）
+#   renamed      - 本家でファイルが移動・リネームされた（内容は概ね同じ）
+#
+# 注意: status フィールドは .github/workflows/sync-check.yml が自動更新する。
+#       手動での変更は sync-check の次回実行時に上書きされる。
+
+files:
+  # --- ch00-ch16 (ファイル名の変化なし) ---
+  - ja_path: "src/foreword.md"
+    upstream_path: "src/foreword.md"
+    status: "needs_update"
+
+  - ja_path: "src/title-page.md"
+    upstream_path: "src/title-page.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch00-00-introduction.md"
+    upstream_path: "src/ch00-00-introduction.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch01-00-getting-started.md"
+    upstream_path: "src/ch01-00-getting-started.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch01-01-installation.md"
+    upstream_path: "src/ch01-01-installation.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch01-02-hello-world.md"
+    upstream_path: "src/ch01-02-hello-world.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch01-03-hello-cargo.md"
+    upstream_path: "src/ch01-03-hello-cargo.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch02-00-guessing-game-tutorial.md"
+    upstream_path: "src/ch02-00-guessing-game-tutorial.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch03-00-common-programming-concepts.md"
+    upstream_path: "src/ch03-00-common-programming-concepts.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch03-01-variables-and-mutability.md"
+    upstream_path: "src/ch03-01-variables-and-mutability.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch03-02-data-types.md"
+    upstream_path: "src/ch03-02-data-types.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch03-03-how-functions-work.md"
+    upstream_path: "src/ch03-03-how-functions-work.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch03-04-comments.md"
+    upstream_path: "src/ch03-04-comments.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch03-05-control-flow.md"
+    upstream_path: "src/ch03-05-control-flow.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch04-00-understanding-ownership.md"
+    upstream_path: "src/ch04-00-understanding-ownership.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch04-01-what-is-ownership.md"
+    upstream_path: "src/ch04-01-what-is-ownership.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch04-02-references-and-borrowing.md"
+    upstream_path: "src/ch04-02-references-and-borrowing.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch04-03-slices.md"
+    upstream_path: "src/ch04-03-slices.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch05-00-structs.md"
+    upstream_path: "src/ch05-00-structs.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch05-01-defining-structs.md"
+    upstream_path: "src/ch05-01-defining-structs.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch05-02-example-structs.md"
+    upstream_path: "src/ch05-02-example-structs.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch05-03-method-syntax.md"
+    upstream_path: "src/ch05-03-method-syntax.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch06-00-enums.md"
+    upstream_path: "src/ch06-00-enums.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch06-01-defining-an-enum.md"
+    upstream_path: "src/ch06-01-defining-an-enum.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch06-02-match.md"
+    upstream_path: "src/ch06-02-match.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch06-03-if-let.md"
+    upstream_path: "src/ch06-03-if-let.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md"
+    upstream_path: "src/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch07-01-packages-and-crates.md"
+    upstream_path: "src/ch07-01-packages-and-crates.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch07-02-defining-modules-to-control-scope-and-privacy.md"
+    upstream_path: "src/ch07-02-defining-modules-to-control-scope-and-privacy.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+    upstream_path: "src/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md"
+    upstream_path: "src/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch07-05-separating-modules-into-different-files.md"
+    upstream_path: "src/ch07-05-separating-modules-into-different-files.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch08-00-common-collections.md"
+    upstream_path: "src/ch08-00-common-collections.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch08-01-vectors.md"
+    upstream_path: "src/ch08-01-vectors.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch08-02-strings.md"
+    upstream_path: "src/ch08-02-strings.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch08-03-hash-maps.md"
+    upstream_path: "src/ch08-03-hash-maps.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch09-00-error-handling.md"
+    upstream_path: "src/ch09-00-error-handling.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch09-01-unrecoverable-errors-with-panic.md"
+    upstream_path: "src/ch09-01-unrecoverable-errors-with-panic.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch09-02-recoverable-errors-with-result.md"
+    upstream_path: "src/ch09-02-recoverable-errors-with-result.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch09-03-to-panic-or-not-to-panic.md"
+    upstream_path: "src/ch09-03-to-panic-or-not-to-panic.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch10-00-generics.md"
+    upstream_path: "src/ch10-00-generics.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch10-01-syntax.md"
+    upstream_path: "src/ch10-01-syntax.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch10-02-traits.md"
+    upstream_path: "src/ch10-02-traits.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch10-03-lifetime-syntax.md"
+    upstream_path: "src/ch10-03-lifetime-syntax.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch11-00-testing.md"
+    upstream_path: "src/ch11-00-testing.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch11-01-writing-tests.md"
+    upstream_path: "src/ch11-01-writing-tests.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch11-02-running-tests.md"
+    upstream_path: "src/ch11-02-running-tests.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch11-03-test-organization.md"
+    upstream_path: "src/ch11-03-test-organization.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch12-00-an-io-project.md"
+    upstream_path: "src/ch12-00-an-io-project.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch12-01-accepting-command-line-arguments.md"
+    upstream_path: "src/ch12-01-accepting-command-line-arguments.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch12-02-reading-a-file.md"
+    upstream_path: "src/ch12-02-reading-a-file.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch12-03-improving-error-handling-and-modularity.md"
+    upstream_path: "src/ch12-03-improving-error-handling-and-modularity.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch12-04-testing-the-librarys-functionality.md"
+    upstream_path: "src/ch12-04-testing-the-librarys-functionality.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch12-05-working-with-environment-variables.md"
+    upstream_path: "src/ch12-05-working-with-environment-variables.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch12-06-writing-to-stderr-instead-of-stdout.md"
+    upstream_path: "src/ch12-06-writing-to-stderr-instead-of-stdout.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch13-00-functional-features.md"
+    upstream_path: "src/ch13-00-functional-features.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch13-01-closures.md"
+    upstream_path: "src/ch13-01-closures.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch13-02-iterators.md"
+    upstream_path: "src/ch13-02-iterators.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch13-03-improving-our-io-project.md"
+    upstream_path: "src/ch13-03-improving-our-io-project.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch13-04-performance.md"
+    upstream_path: "src/ch13-04-performance.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch14-00-more-about-cargo.md"
+    upstream_path: "src/ch14-00-more-about-cargo.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch14-01-release-profiles.md"
+    upstream_path: "src/ch14-01-release-profiles.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch14-02-publishing-to-crates-io.md"
+    upstream_path: "src/ch14-02-publishing-to-crates-io.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch14-03-cargo-workspaces.md"
+    upstream_path: "src/ch14-03-cargo-workspaces.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch14-04-installing-binaries.md"
+    upstream_path: "src/ch14-04-installing-binaries.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch14-05-extending-cargo.md"
+    upstream_path: "src/ch14-05-extending-cargo.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch15-00-smart-pointers.md"
+    upstream_path: "src/ch15-00-smart-pointers.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch15-01-box.md"
+    upstream_path: "src/ch15-01-box.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch15-02-deref.md"
+    upstream_path: "src/ch15-02-deref.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch15-03-drop.md"
+    upstream_path: "src/ch15-03-drop.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch15-04-rc.md"
+    upstream_path: "src/ch15-04-rc.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch15-05-interior-mutability.md"
+    upstream_path: "src/ch15-05-interior-mutability.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch15-06-reference-cycles.md"
+    upstream_path: "src/ch15-06-reference-cycles.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch16-00-concurrency.md"
+    upstream_path: "src/ch16-00-concurrency.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch16-01-threads.md"
+    upstream_path: "src/ch16-01-threads.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch16-02-message-passing.md"
+    upstream_path: "src/ch16-02-message-passing.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch16-03-shared-state.md"
+    upstream_path: "src/ch16-03-shared-state.md"
+    status: "needs_update"
+
+  - ja_path: "src/ch16-04-extensible-concurrency-sync-and-send.md"
+    upstream_path: "src/ch16-04-extensible-concurrency-sync-and-send.md"
+    status: "needs_update"
+
+  # --- 本家 ch17（新規: async/await）---
+  # 日本語版には存在しない。新規翻訳が必要。
+  - ja_path: null
+    upstream_path: "src/ch17-00-async-await.md"
+    status: "new"
+    note: "非同期プログラミング入門（2024年大規模改訂で追加）"
+
+  - ja_path: null
+    upstream_path: "src/ch17-01-futures-and-syntax.md"
+    status: "new"
+    note: "FutureとAsync構文"
+
+  - ja_path: null
+    upstream_path: "src/ch17-02-concurrency-with-async.md"
+    status: "new"
+    note: "非同期による並行処理"
+
+  - ja_path: null
+    upstream_path: "src/ch17-03-more-futures.md"
+    status: "new"
+    note: "Futureの応用"
+
+  - ja_path: null
+    upstream_path: "src/ch17-04-streams.md"
+    status: "new"
+    note: "ストリーム"
+
+  - ja_path: null
+    upstream_path: "src/ch17-05-traits-for-async.md"
+    status: "new"
+    note: "非同期のためのトレイト"
+
+  - ja_path: null
+    upstream_path: "src/ch17-06-futures-tasks-threads.md"
+    status: "new"
+    note: "Future・タスク・スレッド"
+
+  # --- ch17（旧構成: OOP）→ 本家では ch18 ---
+  - ja_path: "src/ch17-00-oop.md"
+    upstream_path: "src/ch18-00-oop.md"
+    status: "needs_update"
+    note: "本家では ch18 に移動。内容も更新済み"
+
+  - ja_path: "src/ch17-01-what-is-oo.md"
+    upstream_path: "src/ch18-01-what-is-oo.md"
+    status: "needs_update"
+    note: "本家では ch18 に移動"
+
+  - ja_path: "src/ch17-02-trait-objects.md"
+    upstream_path: "src/ch18-02-trait-objects.md"
+    status: "needs_update"
+    note: "本家では ch18 に移動"
+
+  - ja_path: "src/ch17-03-oo-design-patterns.md"
+    upstream_path: "src/ch18-03-oo-design-patterns.md"
+    status: "needs_update"
+    note: "本家では ch18 に移動"
+
+  # --- ch18（旧構成: Patterns）→ 本家では ch19 ---
+  - ja_path: "src/ch18-00-patterns.md"
+    upstream_path: "src/ch19-00-patterns.md"
+    status: "needs_update"
+    note: "本家では ch19 に移動"
+
+  - ja_path: "src/ch18-01-all-the-places-for-patterns.md"
+    upstream_path: "src/ch19-01-all-the-places-for-patterns.md"
+    status: "needs_update"
+    note: "本家では ch19 に移動"
+
+  - ja_path: "src/ch18-02-refutability.md"
+    upstream_path: "src/ch19-02-refutability.md"
+    status: "needs_update"
+    note: "本家では ch19 に移動"
+
+  - ja_path: "src/ch18-03-pattern-syntax.md"
+    upstream_path: "src/ch19-03-pattern-syntax.md"
+    status: "needs_update"
+    note: "本家では ch19 に移動"
+
+  # --- ch19（旧構成: Advanced）→ 本家では ch20 ---
+  # 旧 ch19-02 は本家では削除（内容は ch20-02 に統合された）
+  - ja_path: "src/ch19-00-advanced-features.md"
+    upstream_path: "src/ch20-00-advanced-features.md"
+    status: "needs_update"
+    note: "本家では ch20 に移動"
+
+  - ja_path: "src/ch19-01-unsafe-rust.md"
+    upstream_path: "src/ch20-01-unsafe-rust.md"
+    status: "needs_update"
+    note: "本家では ch20 に移動"
+
+  - ja_path: "src/ch19-03-advanced-traits.md"
+    upstream_path: "src/ch20-02-advanced-traits.md"
+    status: "needs_update"
+    note: "本家では ch20-02 に移動（番号変更あり）"
+
+  - ja_path: "src/ch19-04-advanced-types.md"
+    upstream_path: "src/ch20-03-advanced-types.md"
+    status: "needs_update"
+    note: "本家では ch20-03 に移動"
+
+  - ja_path: "src/ch19-05-advanced-functions-and-closures.md"
+    upstream_path: "src/ch20-04-advanced-functions-and-closures.md"
+    status: "needs_update"
+    note: "本家では ch20-04 に移動"
+
+  - ja_path: "src/ch19-06-macros.md"
+    upstream_path: "src/ch20-05-macros.md"
+    status: "needs_update"
+    note: "本家では ch20-05 に移動"
+
+  # --- ch20（旧構成: Final Project）→ 本家では ch21 ---
+  - ja_path: "src/ch20-00-final-project-a-web-server.md"
+    upstream_path: "src/ch21-00-final-project-a-web-server.md"
+    status: "needs_update"
+    note: "本家では ch21 に移動"
+
+  - ja_path: "src/ch20-01-single-threaded.md"
+    upstream_path: "src/ch21-01-single-threaded.md"
+    status: "needs_update"
+    note: "本家では ch21 に移動"
+
+  - ja_path: "src/ch20-02-multithreaded.md"
+    upstream_path: "src/ch21-02-multithreaded.md"
+    status: "needs_update"
+    note: "本家では ch21 に移動"
+
+  - ja_path: "src/ch20-03-graceful-shutdown-and-cleanup.md"
+    upstream_path: "src/ch21-03-graceful-shutdown-and-cleanup.md"
+    status: "needs_update"
+    note: "本家では ch21 に移動"
+
+  # --- 付録 ---
+  - ja_path: "src/appendix-00.md"
+    upstream_path: "src/appendix-00.md"
+    status: "needs_update"
+
+  - ja_path: "src/appendix-01-keywords.md"
+    upstream_path: "src/appendix-01-keywords.md"
+    status: "needs_update"
+
+  - ja_path: "src/appendix-02-operators.md"
+    upstream_path: "src/appendix-02-operators.md"
+    status: "needs_update"
+
+  - ja_path: "src/appendix-03-derivable-traits.md"
+    upstream_path: "src/appendix-03-derivable-traits.md"
+    status: "needs_update"
+
+  - ja_path: "src/appendix-04-useful-development-tools.md"
+    upstream_path: "src/appendix-04-useful-development-tools.md"
+    status: "needs_update"
+
+  - ja_path: "src/appendix-05-editions.md"
+    upstream_path: "src/appendix-05-editions.md"
+    status: "needs_update"
+
+  - ja_path: "src/appendix-06-translation.md"
+    upstream_path: "src/appendix-06-translation.md"
+    status: "needs_update"
+
+  - ja_path: "src/appendix-07-nightly-rust.md"
+    upstream_path: "src/appendix-07-nightly-rust.md"
+    status: "needs_update"

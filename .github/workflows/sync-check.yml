@@ -1,0 +1,103 @@
+name: 本家との同期チェック
+
+on:
+  schedule:
+    # 毎週月曜 09:00 JST (00:00 UTC) に実行
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      upstream_sha:
+        description: "比較する本家のコミット SHA（省略時は最新 main）"
+        required: false
+        default: ""
+
+jobs:
+  sync-check:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      contents: read
+
+    steps:
+      - name: 日本語版をチェックアウト
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Python をセットアップ
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: PyYAML をインストール
+        run: pip install pyyaml
+
+      - name: .upstream-ref からデフォルトコミット SHA を読み込む
+        id: base-sha
+        run: |
+          BASE_SHA=$(grep '^_default:' .upstream-ref | sed 's/.*"\(.*\)".*/\1/')
+          echo "sha=${BASE_SHA}" >> $GITHUB_OUTPUT
+          echo "ベースコミット SHA: ${BASE_SHA}"
+
+      - name: 本家リポジトリをクローン（src/ のみ、ベース版）
+        run: |
+          git clone \
+            --filter=blob:none \
+            --no-checkout \
+            https://github.com/rust-lang/book.git \
+            upstream-book
+          cd upstream-book
+          git sparse-checkout init --cone
+          git sparse-checkout set src
+          BASE_SHA="${{ steps.base-sha.outputs.sha }}"
+          git fetch --depth=1 origin "${BASE_SHA}"
+          git checkout "${BASE_SHA}" -- src/
+          cp -r src/ ../upstream-base/
+          echo "ベース版のファイルを upstream-base/ にコピーしました"
+
+      - name: 本家リポジトリの最新版を取得
+        run: |
+          cd upstream-book
+          LATEST_SHA="${{ github.event.inputs.upstream_sha }}"
+          if [ -z "${LATEST_SHA}" ]; then
+            git fetch --depth=1 origin main
+            git checkout origin/main -- src/
+          else
+            git fetch --depth=1 origin "${LATEST_SHA}"
+            git checkout "${LATEST_SHA}" -- src/
+          fi
+          cp -r src/ ../upstream-latest/
+          ACTUAL_SHA=$(git rev-parse FETCH_HEAD 2>/dev/null || git rev-parse HEAD)
+          echo "${ACTUAL_SHA}" > ../upstream-latest-sha.txt
+          echo "最新版のコミット SHA: ${ACTUAL_SHA}"
+
+      - name: 差分を計算
+        run: |
+          UPSTREAM_SHA=$(cat upstream-latest-sha.txt)
+          python3 .github/scripts/check_sync.py \
+            --base upstream-base \
+            --latest upstream-latest \
+            --mapping .upstream-mapping.yml \
+            --upstream-sha "${UPSTREAM_SHA}" \
+            --output sync-report.json
+
+      - name: 差分のある章の Issue を作成・更新
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          UPSTREAM_SHA=$(cat upstream-latest-sha.txt)
+          python3 .github/scripts/create_issues.py \
+            --report sync-report.json \
+            --repo "${{ github.repository }}" \
+            --upstream-sha "${UPSTREAM_SHA}"
+
+      - name: 同期状況サマリーを出力
+        run: |
+          python3 .github/scripts/generate_summary.py \
+            --report sync-report.json \
+            >> $GITHUB_STEP_SUMMARY
+
+      - name: sync-report.json をアーティファクトとして保存
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sync-report
+          path: sync-report.json
+          retention-days: 30

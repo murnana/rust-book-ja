@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main-murnana
+      - "feature/**"
+  pull_request:
+    branches:
+      - main-murnana
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Rust ツールチェーンをセットアップ
+        uses: dtolnay/rust-toolchain@631a55b12751854ce901bb631d5902ceb48146f7 # stable
+
+      - name: mdBook をインストール
+        uses: taiki-e/install-action@1dcbf2bdd1cc32135a68fdcd77374bd01e13abda # v2
+        with:
+          tool: mdbook
+
+      - name: lfp ツールでURL検証
+        run: cargo run --bin lfp src
+
+      - name: mdbook test（コード例の doctest）
+        run: mdbook test
+
+      - name: mdbook build
+        run: mdbook build --dest-dir docs
+
+      - name: ビルド成果物をアップロード
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: book-html
+          path: docs/
+          retention-days: 7
