@@ -1,0 +1,51 @@
+name: 翻訳更新が必要
+description: 本家との差分が検出されたファイルの翻訳更新を依頼する
+title: "[sync] src/chXX-YY-*.md の翻訳更新が必要"
+labels:
+  - sync-needed
+  - translation
+body:
+  - type: input
+    id: ja_file
+    attributes:
+      label: 日本語版ファイルパス
+      placeholder: "src/ch17-00-oop.md"
+    validations:
+      required: true
+
+  - type: input
+    id: upstream_file
+    attributes:
+      label: 本家ファイルパス
+      placeholder: "src/ch18-00-oop.md"
+    validations:
+      required: true
+
+  - type: input
+    id: upstream_sha
+    attributes:
+      label: 本家参照コミット SHA
+      placeholder: "19c40bfd2d57641d962f3119a1c343355f1b3c5e"
+    validations:
+      required: false
+
+  - type: textarea
+    id: diff_summary
+    attributes:
+      label: 差分の概要
+      description: 本家でどのような変更があったかを記述してください
+      placeholder: |
+        - 〇〇の節が追加された
+        - △△のコード例が変更された
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 作業チェックリスト
+      options:
+        - label: 本家の変更内容を把握した
+        - label: 作業者をアサインした
+        - label: PR を作成した
+        - label: ".upstream-ref を更新した"
